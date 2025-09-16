@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic 8 Ball</title>
+</head>
+<body>
+    <section id="mainID"></section>
+    <script>
+        //Model
+        const main = document.getElementById('mainID');
+        let advice = ['Take a short break', 'Take the chance!', 'Work hard!', 'Ask for help', 'Sleep on it'];
+        let selectedAdvice = "";
+        let previousAdvice = 0;
+
+        //View
+        drawView()
+        function drawView(){
+            main.innerHTML = /*HTML*/ `
+            <img src="https://getacademy.moodlecloud.com/pluginfile.php/5274/mod_label/intro/Magic8ball.jpg" width="200" height="200">
+            <br>
+            <button onclick="getAdvice()">Get advice!</button>
+            ${selectedAdvice}
+            `
+        }
+        //Controller
+        function getAdvice(){
+                let random = Math.floor(Math.random()*advice.length)
+                if(random==previousAdvice){
+                    getAdvice()
+                }
+                else{
+                    selectedAdvice = advice[random];
+                    previousAdvice = random;
+                    drawView()
+                }
+        }
+        function getRandom(){
+            return Math.floor(Math.random()*advice.length)
+        }
+    </script>
+</body>
+</html>
